@@ -8,5 +8,5 @@ fabric {
 }
 
 dependencies {
-    modRuntimeOnly("curse.maven:sodium-394468:8396480")
+    modRuntimeOnly("curse.maven:sodium-394468:8888037")
 }
