@@ -52,7 +52,7 @@ public class PlatStuffImpl {
         ModConfigSpec spec = builder.build();
         ModContainer c = ModList.get().getModContainerById(SmoothAnimations.MOD_ID).orElseThrow();
 //TODO: addmore
-        c.registerConfig(ModConfig.Type.COMMON, spec);
+        c.registerConfig(ModConfig.Type.LOCAL, spec);
 
 
         if (FMLEnvironment.getDist().isClient()) {

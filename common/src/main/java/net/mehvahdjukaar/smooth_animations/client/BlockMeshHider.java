@@ -19,7 +19,7 @@ public class BlockMeshHider {
 
     public static void show(BlockPos pos) {
         if (HIDDEN_POS.remove(pos)) {
-            Minecraft.getInstance().levelRenderer.setBlocksDirty(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ());
+            Minecraft.getInstance().levelExtractor.setBlocksDirty(pos.getX(), pos.getY(), pos.getZ(), pos.getX(), pos.getY(), pos.getZ());
         }
     }
 
