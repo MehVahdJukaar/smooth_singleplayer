@@ -17,7 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(FallingBlockRenderer.class)
 public abstract class FallingBlockRendererMixin {
 
-    @ModifyExpressionValue(method = "shouldRender(Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z",
+    @ModifyExpressionValue(method = "shouldRender(Lnet/minecraft/world/entity/item/FallingBlockEntity;Lnet/minecraft/client/renderer/culling/Frustum;DDDF)Z",
             at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/level/Level;getBlockState(Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/block/state/BlockState;"))
     private BlockState ss$keepDrawingWhileLanding(BlockState original, @Local(argsOnly = true) FallingBlockEntity entity) {
