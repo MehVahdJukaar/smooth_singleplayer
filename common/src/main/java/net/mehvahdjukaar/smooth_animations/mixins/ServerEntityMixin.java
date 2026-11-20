@@ -1,6 +1,5 @@
 package net.mehvahdjukaar.smooth_animations.mixins;
 
-import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import net.mehvahdjukaar.smooth_animations.common.SinglePlayerTickManager;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerLevel;
@@ -8,6 +7,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.UpdateInterval;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Mutable;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -26,12 +26,17 @@ public abstract class ServerEntityMixin {
     @Shadow
     @Final
     private Entity entity;
+    @Shadow
+    @Final
+    @Mutable
+    private UpdateInterval updateInterval;
 
-    @ModifyExpressionValue(method = "sendChanges", at = @At(value = "FIELD",
-            target = "Lnet/minecraft/server/level/ServerEntity;updateInterval:Lnet/minecraft/world/entity/UpdateInterval;"))
-    private UpdateInterval ss$sendEveryTick(UpdateInterval updateInterval) {
-        if (updateInterval == UpdateInterval.NEVER) return updateInterval;
-        return SinglePlayerTickManager.isTrueSinglePlayer(level.getServer()) ? smoothAnim$EVERY_TICK : updateInterval;
+    @Inject(method = "<init>", at = @At("RETURN"))
+    private void ss$sendEveryTick(CallbackInfo ci) {
+        if (updateInterval != UpdateInterval.NEVER && SinglePlayerTickManager.isTrueSinglePlayer(level.getServer())) {
+            this.updateInterval = smoothAnim$EVERY_TICK;
+            //OK so this is technically not correct for lan. if one opens lan the shorter interval will remain. maybe a feature?
+        }
     }
 
     @Inject(method = "sendChanges", at = @At("HEAD"), cancellable = true)
