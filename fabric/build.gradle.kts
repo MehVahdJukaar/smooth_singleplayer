@@ -11,5 +11,5 @@ dependencies {
     modRuntimeOnly("curse.maven:sodium-394468:8888037")
 
     modCompileOnly("maven.modrinth:modmenu:21.0.1")
-    modLocalRuntime("maven.modrinth:modmenu:21.0.1")
+    localRuntime("maven.modrinth:modmenu:21.0.1")
 }
