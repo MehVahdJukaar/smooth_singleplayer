@@ -1,1 +1,1 @@
-- fixed tick rate command not being reflected
+- fixed an issue with zero tick & some mcreator mobs
