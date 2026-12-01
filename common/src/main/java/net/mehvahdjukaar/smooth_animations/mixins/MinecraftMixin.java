@@ -54,7 +54,7 @@ public abstract class MinecraftMixin {
 
         long start = System.nanoTime();
         //ok now we wait for server to do its ticking
-        long giveUpAt = start + SinglePlayerTickManager.MAX_LOCK_WAIT_NANO;
+        long giveUpAt = start + SinglePlayerTickManager.getMaxLockWaitNanos(server.tickRateManager());
         var mc = ((Minecraft) (Object) this);
         //block until server is done
         mc.managedBlock(() -> !SinglePlayerTickManager.shouldWaitForServer() || System.nanoTime() > giveUpAt);
