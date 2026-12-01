@@ -4,8 +4,8 @@ import net.mehvahdjukaar.smooth_animations.ModConfigs;
 import net.minecraft.SharedConstants;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerEntity;
-import net.minecraft.util.TimeUtil;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.LivingEntity;
 import org.jetbrains.annotations.Nullable;
 
@@ -19,12 +19,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class SinglePlayerTickManager {
 
     //mc constants just to make the following clearer
-    //this is 50ms
-    private static final long NANOS_PER_TICK = TimeUtil.NANOSECONDS_PER_SECOND / SharedConstants.TICKS_PER_SECOND;
 
     //this is the longest either one blocks the other one. ever.
     //on client (with server lag) with the lag_fallback this is actually not used as other wins.
-    public static final long MAX_LOCK_WAIT_NANO = 4 * NANOS_PER_TICK;
+    public static final long MAX_LOCK_WAIT_TICKS = 4;
     //for lag_fallback. Needs 3 ticks of the server be on time
     private static final int ON_TIME_TICKS_FOR_LOCK_ON_COMMENCE = 3 * SharedConstants.TICKS_PER_SECOND;
     //some slack when we lagging
@@ -46,6 +44,10 @@ public class SinglePlayerTickManager {
     private static final Set<Integer> spawnedMidEntityTick = ConcurrentHashMap.newKeySet();
     //so we might want to make this thread local.. idk
     private static boolean inEntityTick;
+
+    public static long getMaxLockWaitNanos(TickRateManager tickRate) {
+        return MAX_LOCK_WAIT_TICKS * tickRate.nanosecondsPerTick();
+    }
 
     public static boolean isTrueSinglePlayer(@Nullable MinecraftServer server) {
         //published means opened to LAN
