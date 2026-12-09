@@ -8,7 +8,7 @@ fabric {
 }
 
 dependencies {
-    modRuntimeOnly("curse.maven:sodium-394468:8888037")
+    modRuntimeOnly("maven.modrinth:sodium:mc26.4-0.9.4-fabric")
 
     modCompileOnly("maven.modrinth:modmenu:21.0.1")
     localRuntime("maven.modrinth:modmenu:21.0.1")
