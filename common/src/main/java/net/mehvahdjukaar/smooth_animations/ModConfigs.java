@@ -10,6 +10,7 @@ public class ModConfigs {
     public static boolean witherModelFix = true;
     public static boolean pitchLerpFix = true;
     public static boolean idleYawFollowsBody = true;
+    public static boolean smoothWalkTurning = true;
     public static boolean snapEntityPosition = true;
     public static boolean showServerHitboxes = false;
     public static boolean zeroTickEntitySync = true;

@@ -35,6 +35,8 @@ public class PlatStuffImpl {
                 .define("smooth_body_turning", true);
         var idleYaw = builder.comment("Mobs standing still keep their facing in line with their body. Prevent snapping back of previoys body rot when they start walking again")
                 .define("idle_yaw_follows_body", true);
+        var walkTurning = builder.comment("Slows down turning of mobs slightly, mostly matter from a standstill. In essence you'll see less mobs instantly flipping to the other direction when gaining a new goal. This works by making their max turn 40 instead of 90 and slowing down their speed as they do so")
+                .define("smooth_walk_turning", true);
         var snapPosition = builder.comment("Entities snap to their server position every tick. Off makes them trail behind it over 3 ticks like vanilla. Mobs still turn over a few ticks either way, snapping that too makes them flick around. True singleplayer.")
                 .define("snap_entity_position", true);
         var pitchLerp = builder.comment("Fixes sheep and drowned head pitch anim not being interpolated")
@@ -70,6 +72,7 @@ public class PlatStuffImpl {
         Runnable refresh = () -> {
             ModConfigs.entityRotationFix = entityRotation.get();
             ModConfigs.idleYawFollowsBody = idleYaw.get();
+            ModConfigs.smoothWalkTurning = walkTurning.get();
             ModConfigs.fallingBlockLanding = fallingBlocks.get();
             ModConfigs.ghastSwell = ghastSwell.get();
             ModConfigs.ghastMouthFireball = ghastMouthFireball.get();

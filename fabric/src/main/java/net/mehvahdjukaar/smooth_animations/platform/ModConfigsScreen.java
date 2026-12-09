@@ -22,6 +22,7 @@ public class ModConfigsScreen extends OptionsSubScreen {
     @Override
     protected void addOptions() {
         addBool("smooth_body_turning", ModConfigs.entityRotationFix, v -> ModConfigs.entityRotationFix = v);
+        addBool("smooth_walk_turning", ModConfigs.smoothWalkTurning, v -> ModConfigs.smoothWalkTurning = v);
         addBool("pitch_lerp_fix", ModConfigs.pitchLerpFix, v -> ModConfigs.pitchLerpFix = v);
         addBool("smooth_falling_block_landing", ModConfigs.fallingBlockLanding, v -> ModConfigs.fallingBlockLanding = v);
         addBool("wither_yaw_fix", ModConfigs.witherYawFix, v -> ModConfigs.witherYawFix = v);

@@ -1,6 +1,7 @@
 {
   "smooth_animations.configuration.title": "Singleplayer Jitter Fix Config",
   "smooth_animations.configuration.smooth_body_turning": "Smooth Body Turning",
+  "smooth_animations.configuration.smooth_walk_turning": "Smooth Walk Turning",
   "smooth_animations.configuration.smooth_falling_block_landing": "Smooth Falling Block Landing",
   "smooth_animations.configuration.ghast_swell": "Ghast Swell",
   "smooth_animations.configuration.ghast_mouth_fireball": "Ghast Fireball From Mouth",
