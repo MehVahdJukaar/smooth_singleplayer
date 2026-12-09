@@ -39,7 +39,7 @@ public abstract class BodyRotationControlMixin {
     }
 
     @ModifyExpressionValue(method = "rotateHeadTowardsFront", at = @At(value = "INVOKE",
-            target = "Lnet/minecraft/util/Mth;clamp(FFF)F"))
+            target = "Ljava/lang/Math;clamp(FFF)F"))
     private float smoothSp$easeBodyCatchUp(float progress) {
         if (!ModConfigs.entityRotationFix) {
             return progress;

@@ -1,5 +1,15 @@
 import org.gradle.internal.build.ExecutionResult.forEach
 
+buildscript {
+    repositories {
+        maven("https://maven.fabricmc.net/")
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath("net.fabricmc:fabric-loom:1.20.0-alpha.37")
+    }
+}
+
 plugins {
     id("com.possible-triangle.core") version "1.4.259"
     id("com.possible-triangle.common") version "1.4.259" apply false
@@ -59,7 +69,7 @@ subprojects {
         forEach {
             changelog = rootProject.file("changelog.md").readText()
             versionName = "${mod.id.get()}-${mod.version.get()}-${project.name}"
-            minecraftVersions.set(listOf("26.3"))
+            minecraftVersions.set(listOf("26.4"))
         }
     }
 

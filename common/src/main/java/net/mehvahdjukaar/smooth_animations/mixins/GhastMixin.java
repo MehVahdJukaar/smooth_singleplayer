@@ -43,7 +43,7 @@ public abstract class GhastMixin extends Mob implements SwellingGhast {
 
             // our packet comes at 1 the flag only at 11 . 2 possible stsarts
             int start = (ss$chargingFromServer ? 1 : 11) + (clientDriven ? 0 : 1);
-            ss$chargeTime = Mth.clamp(ss$chargeTime + 1, start, 20);
+            ss$chargeTime = Math.clamp(ss$chargeTime + 1, start, 20);
         } else if (clientDriven && ss$chargeTime == 19) {
             ss$chargeTime = 20;
         } else {

@@ -3,10 +3,10 @@ package net.mehvahdjukaar.smooth_animations.mixins;
 import net.mehvahdjukaar.smooth_animations.ModConfigs;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.ai.control.Control;
-import net.minecraft.world.entity.ai.control.LookControl;
+import net.minecraft.world.entity.ai.control.StandardLookControl;
 import org.spongepowered.asm.mixin.Mixin;
 
-@Mixin(LookControl.class)
+@Mixin(StandardLookControl.class)
 public abstract class LookControlMixin implements Control {
 
     @Override
