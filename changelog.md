@@ -1,1 +1,1 @@
-- ported some fixes
+- added a new smooth turning feature that makes walking mobs turn not basically instant like in vanilla
