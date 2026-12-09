@@ -34,6 +34,7 @@
     "GhastMixin",
     "GhastShootFireballGoalMixin",
     "LookControlMixin",
+    "MoveControlMixin",
     "ServerEntityMixin"
   ],
   "injectors": {
