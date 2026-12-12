@@ -8,7 +8,7 @@
   <img src="https://raw.githubusercontent.com/MehVahdJukaar/mod_pages/master/assets/media/singleplayer-jitter-fix/snowball.gif" width="23%" alt="Projectiles"> &nbsp; <img src="https://raw.githubusercontent.com/MehVahdJukaar/mod_pages/master/assets/media/singleplayer-jitter-fix/ghast.gif" width="23%" alt="Ghast swell"> &nbsp; <img src="https://raw.githubusercontent.com/MehVahdJukaar/mod_pages/master/assets/media/singleplayer-jitter-fix/wither_heads.gif" width="23%" alt="Wither heads">
 </p>
 
-Ever since beta 1.3 the game has been PLAGUED by this very controlversion change: The client- serveer split.
+Ever since relase 1.3 the game has been PLAGUED by this very controlversion change: The client- serveer split.
 
 If you dont know even on singleplayer your client runs a internal SERVER!
 
