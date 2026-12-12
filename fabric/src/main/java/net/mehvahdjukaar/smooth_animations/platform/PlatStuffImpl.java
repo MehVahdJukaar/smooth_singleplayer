@@ -43,6 +43,7 @@ public class PlatStuffImpl {
             ModConfigs.fallingBlockLanding = GsonHelper.getAsBoolean(jo, "falling_block_landing", true);
             ModConfigs.entityRotationFix = GsonHelper.getAsBoolean(jo, "smooth_body_turning", true);
             ModConfigs.idleYawFollowsBody = GsonHelper.getAsBoolean(jo, "idle_yaw_follows_body", true);
+            ModConfigs.boatRiderHeadFix = GsonHelper.getAsBoolean(jo, "boat_rider_head_fix", true);
             ModConfigs.smoothWalkTurning = GsonHelper.getAsBoolean(jo, "smooth_walk_turning", true);
             try {
                 ModConfigs.ghastSwell = ModConfigs.GhastSwell.valueOf(GsonHelper.getAsString(jo, "ghast_swell", "vanilla").toUpperCase(Locale.ROOT));
@@ -71,6 +72,7 @@ public class PlatStuffImpl {
             JsonObject jo = new JsonObject();
             jo.addProperty("smooth_body_turning", ModConfigs.entityRotationFix);
             jo.addProperty("idle_yaw_follows_body", ModConfigs.idleYawFollowsBody);
+            jo.addProperty("boat_rider_head_fix", ModConfigs.boatRiderHeadFix);
             jo.addProperty("smooth_walk_turning", ModConfigs.smoothWalkTurning);
             jo.addProperty("mob_pitch_lerp", ModConfigs.pitchLerpFix);
             jo.addProperty("slime_squish_lerp", ModConfigs.slimeSquishLerp);

@@ -1,1 +1,1 @@
-- added a new smooth turning feature that makes walking mobs turn not basically instant like in vanilla
+- fixed mobs sat in boats getting their head stuck sideways like an owl. They can look around now

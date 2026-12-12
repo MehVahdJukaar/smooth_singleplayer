@@ -11,6 +11,7 @@ public class ModConfigs {
     public static boolean pitchLerpFix = true;
     public static boolean slimeSquishLerp = true;
     public static boolean idleYawFollowsBody = true;
+    public static boolean boatRiderHeadFix = true;
     public static boolean smoothWalkTurning = true;
     public static boolean snapEntityPosition = true;
     public static boolean showServerHitboxes = false;

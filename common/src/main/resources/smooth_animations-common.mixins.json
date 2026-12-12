@@ -16,6 +16,7 @@
     "FallingBlockRendererMixin",
     "GhastRendererMixin",
     "IntegratedServerMixin",
+    "LivingEntityRendererMixin",
     "MinecraftMixin",
     "MinecraftServerMixin",
     "RenderChunkRegionMixin",
@@ -28,6 +29,7 @@
     "sodium.BlockRendererMixin"
   ],
   "mixins": [
+    "BoatRiderHeadMixin",
     "BodyRotationControlMixin",
     "FlyingMoveControlMixin",
     "WitherBossMixin",

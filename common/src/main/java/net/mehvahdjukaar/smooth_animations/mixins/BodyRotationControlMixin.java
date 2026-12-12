@@ -33,7 +33,7 @@ public abstract class BodyRotationControlMixin {
             rotateBodyIfNecessary();
         }
         //walking starts from yRot. It can happen that it might stll point to where it last walked to so a snap would occur
-        if (ModConfigs.idleYawFollowsBody && !isMoving() && !mob.isVehicle()) {
+        if (ModConfigs.idleYawFollowsBody && !isMoving() && !mob.isVehicle() && !mob.isPassenger()) {
             mob.setYRot(mob.yBodyRot);
         }
     }
