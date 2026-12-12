@@ -1,1 +1,2 @@
-- fixed mobs sat in boats getting their head stuck sideways like an owl. They can look around now
+- fixed mobs sat in boats getting their head stuck sideways due to them keep ing the yRot that they had when last entered the boat. They can look around now
+- Added a multiplayer only feature that detects knockback and sends velocity changed packet instantly. Not needed on singleplayer due to mod core feature which makes this instant instead

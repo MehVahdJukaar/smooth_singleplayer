@@ -13,5 +13,6 @@
   "smooth_animations.configuration.slime_squish_lerp": "Slime Squish Lerp",
   "smooth_animations.configuration.debug_server_hitboxes": "Show Server Hitboxes",
   "smooth_animations.configuration.zero_tick_entity_sync": "Zero Tick Entity Sync",
+  "smooth_animations.configuration.early_knockback_sync": "Early Knockback Sync",
   "smooth_animations.configuration.server_lag_fallback": "Stop Waiting On Server Lag"
 }

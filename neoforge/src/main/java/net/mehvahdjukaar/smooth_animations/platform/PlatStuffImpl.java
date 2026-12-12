@@ -57,6 +57,8 @@ public class PlatStuffImpl {
                 .defineEnum("ghast_swell", ModConfigs.GhastSwell.VANILLA);
         var tickSync = builder.comment("Sends entity positions AFTER they move instead ov before like vanilla does. This makes the server and client agree on their position EXACTLY (instead of being 1 tick behind). Projectiles and similar are unaffected and still client driven. Also holds the hurt flash and sound for a tick so they land with the knockback")
                 .define("zero_tick_entity_sync", true);
+        var earlyKnockback = builder.comment("Multiplayer only, needs the mod on the server. Makes mobs that were just hit send their position instantly so knockback appears faster. Obviously not as fast as the singleplayer behavior due to server latency.")
+                .define("early_knockback_sync", true);
         var serverLagFallback = builder.comment("When the server lags, the client stops waiting for it and runs on its own like vanilla, until the server catches up. Off makes the whole game slow down with the server, player included. No more 'client' or 'server' lag, just lag. True singleplayer.")
                 .define("server_lag_fallback", true);
         var frameCatchUp = builder.comment("Fixes a tiny hitch on frames that run a tick")
@@ -88,6 +90,7 @@ public class PlatStuffImpl {
             ModConfigs.snapEntityPosition = snapPosition.get();
             ModConfigs.showServerHitboxes = serverHitboxes.get();
             ModConfigs.zeroTickEntitySync = tickSync.get();
+            ModConfigs.earlyKnockbackSync = earlyKnockback.get();
             ModConfigs.serverLagFallback = serverLagFallback.get();
             ModConfigs.frameTimeCatchUp = frameCatchUp.get();
         };

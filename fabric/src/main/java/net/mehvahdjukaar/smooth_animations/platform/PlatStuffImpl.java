@@ -58,6 +58,7 @@ public class PlatStuffImpl {
             ModConfigs.snapEntityPosition = GsonHelper.getAsBoolean(jo, "snap_entity_position", true);
             ModConfigs.showServerHitboxes = GsonHelper.getAsBoolean(jo, "debug_server_hitboxes", false);
             ModConfigs.zeroTickEntitySync = GsonHelper.getAsBoolean(jo, "zero_tick_entity_sync", true);
+            ModConfigs.earlyKnockbackSync = GsonHelper.getAsBoolean(jo, "early_knockback_sync", true);
             ModConfigs.serverLagFallback = GsonHelper.getAsBoolean(jo, "server_lag_fallback", true);
             ModConfigs.frameTimeCatchUp = GsonHelper.getAsBoolean(jo, "catch_up_frame_time_after_tick", true);
         } catch (Exception ex) {
@@ -83,6 +84,7 @@ public class PlatStuffImpl {
             jo.addProperty("ghast_mouth_fireball", ModConfigs.ghastMouthFireball);
             jo.addProperty("ghast_swell", ModConfigs.ghastSwell.name().toLowerCase(Locale.ROOT));
             jo.addProperty("zero_tick_entity_sync", ModConfigs.zeroTickEntitySync);
+            jo.addProperty("early_knockback_sync", ModConfigs.earlyKnockbackSync);
             jo.addProperty("server_lag_fallback", ModConfigs.serverLagFallback);
             jo.addProperty("catch_up_frame_time_after_tick", ModConfigs.frameTimeCatchUp);
             jo.addProperty("debug_server_hitboxes", ModConfigs.showServerHitboxes);

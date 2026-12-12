@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerEntity;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.TickRateManager;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -147,14 +148,23 @@ public class SinglePlayerTickManager {
     private static boolean sendingDeferredChanges;
 
     public static boolean shouldDeferSetChanges(ServerEntity serverEntity, Entity entity) {
-        if (sendingDeferredChanges || !clientDrivesTicks || !ModConfigs.zeroTickEntitySync) {
+        if (sendingDeferredChanges) {
             return false;
         }
-        if (!isLerpedOnClient(entity)) {
-            return false;
+        if (clientDrivesTicks) {
+            if (!ModConfigs.zeroTickEntitySync || !isLerpedOnClient(entity)) return false;
+        } else {
+            if (!ModConfigs.earlyKnockbackSync || !isBeingKnockedBack(entity)) return false;
+            //or it would wait for its 3 tick interval
+            entity.hasImpulse = true;
         }
         deferredSendChanges.add(serverEntity);
         return true;
+    }
+
+    private static boolean isBeingKnockedBack(Entity entity) {
+        return entity instanceof LivingEntity le && le.hurtTime > 0
+                && !(le instanceof Player) && !le.hasControllingPassenger();
     }
 
     public static boolean isLerpedOnClient(Entity entity) {

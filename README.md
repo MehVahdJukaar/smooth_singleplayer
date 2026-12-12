@@ -28,6 +28,8 @@ This mod is simple in scope and simply addresses this issue with a series of tar
 *   Slime and magma cube squish is now interpolated (it wasn't before...)
 *   Fixes withers shaking left and right when chasing a far target (MC-272049)
 *   Fixes many issues with wither model like offcentered head, tail, heads not aiming from the right side or being interpolated
+*   Multiplayer only: hit mobs send their position instantly, making knockback show up sooner
+*   Fixes mobs in boats getting their head stuck sideways. They now can look around
 
 ## What also works in Multiplayer
 
@@ -44,5 +46,7 @@ This mod is simple in scope and simply addresses this issue with a series of tar
 | slime squish | yes |
 | wither yaw fix | yes, needs mod on server |
 | wither model fixes | yes |
+| MP faster knockback | yes, needs mod on server |
+| mob heads in boats | yes, needs mod on server |
 
 ![meme](https://raw.githubusercontent.com/MehVahdJukaar/mod_pages/master/assets/media/singleplayer-jitter-fix/tick_sync_meme.png)
